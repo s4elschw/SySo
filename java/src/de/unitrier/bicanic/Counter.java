@@ -12,7 +12,11 @@ public class Counter {
 
 	public static void main(String[] args) throws IOException {
 		assert (args.length == 2);
-		System.out.println(countLinesInAllFiles(args[0], args[1]));
+		long startTime = System.currentTimeMillis();
+		long lines = countLinesInAllFiles(args[0], args[1]);
+		long duration = System.currentTimeMillis()-startTime;
+		System.out.println("Anzahl Zeilen: " + lines);
+		System.out.println("Dauer (ms): " + duration);
 	}
 
 	public static long countLines(String fileName) throws IOException {
